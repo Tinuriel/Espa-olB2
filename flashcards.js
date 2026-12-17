@@ -1,5 +1,6 @@
 // Флеш-карточки с интервальным повторением (упрощённый Лейтнер).
 // Слова берутся из таблиц страницы: 1-я колонка — испанский, 2-я — русский, 3-я — пример.
+// Строки с классом no-card (и таблицы с классом no-cards) в карточки не попадают.
 // Карточки, отмеченные «Трудно», попадают в отдельную колоду «Трудные» и остаются там, пока не нажать «Знаю».
 // Прогресс хранится в localStorage этого браузера.
 (function () {
@@ -32,6 +33,7 @@
     var cards = [], seen = {};
     document.querySelectorAll('table:not(.conj) tbody tr').forEach(function (tr) {
       if (tr.closest('[hidden]')) return;
+      if (tr.classList.contains('no-card') || tr.closest('table.no-cards')) return; // правила и формулы — не карточки
       var td = tr.querySelectorAll('td');
       if (td.length < 2) return;
       var es = td[0].textContent.trim();
